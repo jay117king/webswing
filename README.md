@@ -2,33 +2,88 @@
 
 **Design your arms. Claim the skyline. Become momentum.**
 
-A premium first-person mobile swinging game where your custom arms are your identity and the city becomes your playground.
+A premium first-person mobile swinging game built in Unity.
 
-## Core Fantasy
+## Prototype Features
 
-You look down and see only the arms you designed.  
-You fire a web into the skyline.  
-You swing. You dive. You become momentum.
+- True first-person camera
+- Left + Right independent web swinging
+- Physics-based momentum and tension
+- Procedural placeholder city
+- Style scoring + chain multiplier
+- Basic HUD (Score / Speed / Chain)
+- Arm rig with reactive hands
+- Camera FOV + motion feel
+- Haptics helper
+- Arm loadout save/load starter
+- Full GameBootstrap (creates everything at runtime)
 
-## Features (MVP)
+## Quick Start (Unity)
 
-- True first-person perspective (arms only)
-- Deep arm customization system
-- Physics-based dual-web swinging
-- FLOWSTATE style scoring system
-- Multiple city districts
-- Momentum Zone
-- Photo mode
-- Accessibility options
+1. Install **Unity 2022 LTS** or **Unity 6 LTS** with **Android Build Support**
+2. Clone this repo
+3. Open the project in Unity Hub
+4. Open or create scene `Assets/Scenes/MainPrototype.unity`
+5. Create an empty GameObject named `GameBootstrap`
+6. Add the `GameBootstrap` component
+7. Press **Play**
 
-## Tech Stack
+## Controls
 
-- Kotlin
-- Jetpack Compose
-- Custom game loop + physics
-- Room (progression & unlocks)
-- GitHub Actions for APK builds
+### Editor
+| Input | Action |
+|-------|--------|
+| Left Mouse / D | Right web |
+| Right Mouse / A | Left web |
+| Hold | Maintain tension |
+| Release | Let go (Perfect Release scoring) |
 
-## Status
+### Android
+| Input | Action |
+|-------|--------|
+| Tap/hold left half | Left web |
+| Tap/hold right half | Right web |
+| Release | Let go |
 
-Under active development.
+## Project Structure
+
+```
+Assets/
+  Scripts/
+    Bootstrap/     GameBootstrap.cs
+    City/          CityGenerator.cs
+    Core/          AnchorPoint, StyleScorer, HapticsHelper
+    Customization/ ArmLoadout, SaveSystem
+    Player/        SwingPlayer, WebGrapple, ArmRig, CameraFeel
+    UI/            HUDController
+  Scenes/
+  Prefabs/
+  Materials/
+  Art/
+  Audio/
+```
+
+## Android Build
+
+1. File → Build Settings → Android → Switch Platform
+2. Player Settings:
+   - Package Name: `com.yourname.webswing`
+   - Minimum API: 24
+   - Scripting Backend: IL2CPP
+   - Target Architectures: ARM64
+3. Build APK or Build and Run
+
+## Roadmap
+
+- [ ] Better swing feel tuning
+- [ ] Real arm models + animations
+- [ ] Full Arm Workshop UI
+- [ ] Handcrafted districts (Neon Core, Old Town, Iron Docks, Glasswater)
+- [ ] Near-miss + trick system
+- [ ] Dynamic audio + haptics
+- [ ] Photo mode
+- [ ] Performance pass for mid-range Android
+
+---
+
+*WebSwing is not about being a superhero. It is about becoming momentum.*
