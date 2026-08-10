@@ -1,0 +1,1 @@
+# WebSwing proguard rules
